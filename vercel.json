@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "afriagenesis-voice-backend",
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/api/trigger-payment", "destination": "/api/trigger-payment" },
+    { "source": "/api/check-status", "destination": "/api/check-status" },
+    { "source": "/api/get-faq", "destination": "/api/get-faq" },
+    { "source": "/api/vapi-webhook", "destination": "/api/vapi-webhook" }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Access-Control-Allow-Methods", "value": "POST, OPTIONS" },
+        { "key": "Access-Control-Allow-Headers", "value": "Content-Type, Authorization, x-vapi-secret" }
+      ]
+    }
+  ]
+}

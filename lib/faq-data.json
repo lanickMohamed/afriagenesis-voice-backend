@@ -1,0 +1,86 @@
+[
+  {
+    "keywords": ["mobile money", "momo", "paiement mobile", "mtn", "moov", "opay"],
+    "topic": "Mobile Money",
+    "answer": "Mobile Money permet de payer directement depuis ton téléphone. Disponible au Bénin (MTN, Moov), Sénégal (Orange Money, Wave), Nigeria (OPay). Aucun compte bancaire requis.",
+    "related": ["frais", "limites", "KYC"]
+  },
+  {
+    "keywords": ["frais", "commission", "coût", "tarif", "prix"],
+    "topic": "Frais",
+    "answer": "Les frais dépendent du pays et de la méthode. Mobile Money : 1-2% en général. Carte bancaire : 2.5-3.5%. PAPSS (inter-africain) : frais fixes réduits.",
+    "related": ["mobile money", "carte", "PAPSS"]
+  },
+  {
+    "keywords": ["kyc", "vérification", "identité", "document", "id", "passeport"],
+    "topic": "KYC / Vérification",
+    "answer": "La vérification d'identité est requise pour les paiements au-dessus de certains seuils. Documents acceptés : carte d'identité, passeport. Délai : généralement moins de 24h.",
+    "related": ["limites", "sécurité"]
+  },
+  {
+    "keywords": ["échec", "erreur", "refusé", "bloqué", "marche pas", "failed", "problem", "problème"],
+    "topic": "Paiement échoué",
+    "answer": "Les causes les plus fréquentes : solde insuffisant, plafond journalier atteint, réseau instable, ou KYC incomplet. Vérifie ces points et réessaie.",
+    "related": ["KYC", "limites", "support"]
+  },
+  {
+    "keywords": ["limite", "plafond", "maximum", "max"],
+    "topic": "Limites",
+    "answer": "Limites par défaut : Mobile Money 500 000 XOF/jour (Bénin), 2 000 000 XOF/jour (Sénégal). Ces limites augmentent avec la vérification KYC complète.",
+    "related": ["KYC", "frais"]
+  },
+  {
+    "keywords": ["remboursement", "annulation", "rembourser", "refund", "annuler"],
+    "topic": "Remboursement",
+    "answer": "Les remboursements sont traités sous 3-5 jours ouvrés. Contacte le support avec ta référence de transaction pour initier la procédure.",
+    "related": ["statut", "support"]
+  },
+  {
+    "keywords": ["papss", "inter-africain", "transfrontalier", "panafricain", "cedeao"],
+    "topic": "PAPSS",
+    "answer": "PAPSS (Pan-African Payment and Settlement System) permet les paiements instantanés entre pays africains en devises locales, sans passer par le dollar. Opérationnel dans la zone CEDEAO.",
+    "related": ["frais", "mobile money"]
+  },
+  {
+    "keywords": ["sécurité", "fraude", "arnaque", "vol", "hacker", "chiffrement"],
+    "topic": "Sécurité",
+    "answer": "Tous les paiements sont chiffrés. Ne partage jamais ton code PIN ou OTP. AfrIAgenesis ne te demandera jamais ton mot de passe. En cas de doute, contacte le support immédiatement.",
+    "related": ["KYC", "support"]
+  },
+  {
+    "keywords": ["support", "aide", "humain", "agent", "contact", "assistance"],
+    "topic": "Support",
+    "answer": "Pour parler à un agent humain, dis 'je veux parler à un humain' ou 'support'. Horaires : 8h-20h GMT, lundi-samedi.",
+    "related": ["échec", "remboursement"]
+  },
+  {
+    "keywords": ["abonnement", "renouvellement", "mensuel", "subscription", "facturation"],
+    "topic": "Abonnement",
+    "answer": "Ton abonnement se renouvelle automatiquement chaque mois. Tu peux le gérer depuis ton espace client ou demander l'annulation ici.",
+    "related": ["frais", "remboursement"]
+  },
+  {
+    "keywords": ["wave", "orange money", "flooz", "airtel money", "mpesa", "m-pesa"],
+    "topic": "Opérateurs Mobile Money",
+    "answer": "Opérateurs supportés : Wave (Sénégal, Côte d'Ivoire), Orange Money (Bénin, Sénégal), MTN MoMo (Nigeria, Ghana, Côte d'Ivoire), M-Pesa (Kenya), Airtel Money (Nigeria). Sélectionne ton pays pour voir les options disponibles.",
+    "related": ["mobile money", "frais"]
+  },
+  {
+    "keywords": ["carte", "visa", "mastercard", "cb", "bancaire"],
+    "topic": "Paiement par carte",
+    "answer": "Cartes Visa et Mastercard acceptées. Frais : 2.5-3.5%. Authentification 3DS requise pour les montants supérieurs à 50 000 XOF. Paiement instantané.",
+    "related": ["frais", "KYC"]
+  },
+  {
+    "keywords": ["delai", "délai", "temps", "combien de temps", "durée"],
+    "topic": "Délais de traitement",
+    "answer": "Mobile Money : instantané à 2 minutes. Carte bancaire : instantané. PAPSS : 1-5 minutes. Remboursements : 3-5 jours ouvrés.",
+    "related": ["mobile money", "remboursement"]
+  },
+  {
+    "keywords": ["statut", "status", "où en est", "transaction", "ma commande"],
+    "topic": "Statut transaction",
+    "answer": "Pour vérifier le statut d'un paiement, donne-moi ta référence de transaction (format: ABO-XXXX-XXXX ou txn_...). Je la consulte immédiatement.",
+    "related": ["support", "remboursement"]
+  }
+]

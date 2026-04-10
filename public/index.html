@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AfrIAgenesis Voice AI — Paiements Souverains Africains</title>
+  <meta name="description" content="Un agent vocal IA qui gère vos paiements Mobile Money, Wave, Orange Money et PAPSS. 24h/24, sans effort." />
+  <meta property="og:title" content="AfrIAgenesis Voice AI" />
+  <meta property="og:description" content="L'IA vocale pour les paiements africains souverains." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:   #00D68F;
+      --green-d: #00A86B;
+      --dark:    #0A0E1A;
+      --dark2:   #111827;
+      --dark3:   #1F2937;
+      --border:  #374151;
+      --text:    #F9FAFB;
+      --muted:   #9CA3AF;
+      --gold:    #FBBF24;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,14,26,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-size: 1.1rem; font-weight: 700; color: var(--green);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--text); }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+    nav a:hover { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-cta {
+      background: var(--green); color: var(--dark) !important;
+      padding: 0.5rem 1.25rem; border-radius: 8px;
+      font-weight: 600; font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--green-d); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,214,143,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,214,143,0.1); border: 1px solid rgba(0,214,143,0.3);
+      color: var(--green); border-radius: 999px;
+      padding: 0.4rem 1rem; font-size: 0.8rem; font-weight: 600;
+      margin-bottom: 2rem; letter-spacing: 0.05em;
+    }
+    .badge::before { content: '●'; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.04em;
+      max-width: 900px;
+      margin-bottom: 1.5rem;
+    }
+    h1 .accent { color: var(--green); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted); max-width: 600px;
+      margin-bottom: 3rem;
+    }
+
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .btn-primary {
+      background: var(--green); color: var(--dark);
+      padding: 1rem 2rem; border-radius: 10px;
+      font-size: 1rem; font-weight: 700;
+      border: none; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--green-d); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 1rem 2rem; border-radius: 10px;
+      font-size: 1rem; font-weight: 600;
+      background: transparent; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--green); transform: translateY(-2px); }
+
+    /* ─── DEMO PHONE ─────────────────────────────────────── */
+    .demo-widget {
+      margin-top: 4rem;
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      max-width: 480px; width: 100%;
+      text-align: left;
+    }
+    .demo-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .demo-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), #00A86B);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .demo-name { font-weight: 600; font-size: 0.9rem; }
+    .demo-status { color: var(--green); font-size: 0.75rem; }
+    .demo-msg {
+      background: var(--dark3); border-radius: 12px;
+      padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .demo-msg.user {
+      background: rgba(0,214,143,0.1);
+      border: 1px solid rgba(0,214,143,0.2);
+    }
+    .demo-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .demo-call-btn {
+      width: 100%; margin-top: 1rem;
+      background: var(--green); color: var(--dark);
+      border: none; border-radius: 8px;
+      padding: 0.75rem; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .demo-call-btn:hover { background: var(--green-d); }
+
+    /* ─── STATS ─────────────────────────────────────────── */
+    .stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      padding: 4rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-value { font-size: 2.5rem; font-weight: 800; color: var(--green); }
+    .stat-label { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    /* ─── SECTION ───────────────────────────────────────── */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-badge {
+      color: var(--green); font-size: 0.8rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 1rem; display: block;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin-bottom: 3rem; }
+
+    /* ─── FEATURES ──────────────────────────────────────── */
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feature-card:hover { border-color: var(--green); transform: translateY(-4px); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ─── PRICING ───────────────────────────────────────── */
+    .pricing {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; max-width: 960px; margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--green);
+      background: linear-gradient(135deg, rgba(0,214,143,0.05), var(--dark2));
+    }
+    .pricing-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: var(--dark);
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.05em;
+      padding: 0.25rem 0.75rem; border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pricing-name { font-size: 1rem; font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; }
+    .pricing-price { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .pricing-price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .pricing-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .pricing-features { list-style: none; margin-bottom: 2rem; }
+    .pricing-features li {
+      padding: 0.4rem 0;
+      font-size: 0.875rem; color: var(--muted);
+      display: flex; gap: 0.5rem;
+    }
+    .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+    .pricing-btn {
+      display: block; width: 100%;
+      padding: 0.875rem; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 700;
+      text-align: center; text-decoration: none;
+      cursor: pointer; border: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .pricing-btn:hover { transform: translateY(-2px); }
+    .pricing-btn.primary { background: var(--green); color: var(--dark); }
+    .pricing-btn.primary:hover { background: var(--green-d); }
+    .pricing-btn.outline {
+      border: 1px solid var(--border); color: var(--text); background: transparent;
+    }
+    .pricing-btn.outline:hover { border-color: var(--green); }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────── */
+    .steps { display: grid; gap: 2rem; max-width: 700px; }
+    .step { display: flex; gap: 1.5rem; align-items: flex-start; }
+    .step-num {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(0,214,143,0.1); border: 1px solid rgba(0,214,143,0.3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--green); font-weight: 700; font-size: 0.9rem;
+    }
+    .step-content h3 { font-weight: 700; margin-bottom: 0.4rem; }
+    .step-content p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ─── COUNTRIES ──────────────────────────────────────── */
+    .country-grid {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .country-chip {
+      background: var(--dark2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.4rem 1rem;
+      font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    /* ─── CTA SECTION ────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: linear-gradient(135deg, rgba(0,214,143,0.05) 0%, var(--dark2) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-section h2 { margin-bottom: 1rem; }
+    .cta-section p { color: var(--muted); margin-bottom: 2rem; font-size: 1.1rem; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      padding: 2rem; text-align: center;
+      color: var(--muted); font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--green); text-decoration: none; }
+
+    /* ─── STRIPE MODAL ───────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(0,0,0,0.8);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--dark2); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.5rem;
+      max-width: 440px; width: 90%;
+      text-align: center;
+    }
+    .modal h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .modal p { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .modal-input {
+      width: 100%; padding: 0.75rem 1rem;
+      background: var(--dark3); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px;
+      font-size: 0.9rem; margin-bottom: 0.75rem;
+    }
+    .modal-input:focus { outline: none; border-color: var(--green); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--muted);
+      font-size: 1.5rem; cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem; }
+      .nav-links { gap: 1rem; }
+      h1 { font-size: 2rem; }
+      .hero { padding: 5rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="logo">AfrIA<span>genesis</span></a>
+  <div class="nav-links">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#pricing">Tarifs</a>
+    <a href="#demo">Démo</a>
+    <a href="#pricing" class="nav-cta">Démarrer →</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="badge">Voice AI · African Payments · Live</div>
+
+  <h1>
+    L'agent vocal IA pour les<br />
+    <span class="accent">paiements souverains africains</span>
+  </h1>
+
+  <p class="hero-sub">
+    Mobile Money, Wave, Orange Money, PAPSS — géré par une IA vocale 24h/24.
+    Vos clients parlent. Votre agent IA exécute.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#pricing" class="btn-primary">Démarrer maintenant →</a>
+    <a href="#demo" class="btn-outline">Voir la démo</a>
+  </div>
+
+  <!-- Demo widget -->
+  <div class="demo-widget" id="demo">
+    <div class="demo-header">
+      <div class="demo-avatar">🤖</div>
+      <div>
+        <div class="demo-name">AfrIAgenesis Voice AI</div>
+        <div class="demo-status">● En ligne · Prêt à payer</div>
+      </div>
+    </div>
+    <div class="demo-label">Agent IA</div>
+    <div class="demo-msg">
+      Bonjour ! Je peux initier un paiement Mobile Money de 5 000 XOF vers +229 97 00 00 00. Voulez-vous confirmer ?
+    </div>
+    <div class="demo-label" style="margin-top:0.75rem">Client</div>
+    <div class="demo-msg user">Oui, confirme le paiement.</div>
+    <div class="demo-label" style="margin-top:0.75rem">Agent IA</div>
+    <div class="demo-msg">✅ Paiement de 5 000 XOF initié via MTN Mobile Money. Référence : ABO-2026-0042. Vous recevrez une confirmation dans 2 minutes.</div>
+    <button class="demo-call-btn" onclick="openModal('starter')">📞 Essayer maintenant — gratuit 7 jours</button>
+  </div>
+</section>
+
+<!-- ─── STATS ─────────────────────────────────────────────────── -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-value">6+</div>
+    <div class="stat-label">Pays supportés</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">10+</div>
+    <div class="stat-label">Méthodes de paiement</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">&lt;2s</div>
+    <div class="stat-label">Temps de réponse</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">24/7</div>
+    <div class="stat-label">Disponibilité</div>
+  </div>
+</div>
+
+<!-- ─── FEATURES ──────────────────────────────────────────────── -->
+<section id="features">
+  <span class="section-badge">Fonctionnalités</span>
+  <h2>Tout ce dont tu as besoin,<br />dès le premier appel</h2>
+  <p class="section-sub">L'agent vocal gère le cycle complet du paiement — initiation, confirmation, suivi — sans intervention humaine.</p>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">💳</div>
+      <h3>Paiements multi-méthodes</h3>
+      <p>Mobile Money, Wave, Orange Money, Carte bancaire, PAPSS inter-africain. L'agent sélectionne automatiquement la méthode disponible.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3>Suivi en temps réel</h3>
+      <p>Le client demande "où en est mon paiement ?" — l'agent consulte le statut immédiatement et répond en langage naturel.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">❓</div>
+      <h3>Support FAQ intelligent</h3>
+      <p>14 topics couverts : frais, KYC, limites, remboursements, PAPSS, sécurité. Réponses précises en moins de 1 seconde.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Afrique-centric</h3>
+      <p>Conçu pour les réalités africaines : XOF, XAF, NGN, GHS, KES. Comprend les spécificités locales de chaque marché.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Sécurité by design</h3>
+      <p>Confirmation explicite avant tout paiement. Aucune donnée sensible stockée. Chiffrement bout en bout.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔌</div>
+      <h3>API-first</h3>
+      <p>3 endpoints REST simples. S'intègre en une journée à ton système existant. Webhook Vapi inclus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ──────────────────────────────────────────── -->
+<section>
+  <span class="section-badge">Comment ça marche</span>
+  <h2>De l'appel au paiement<br />en 4 étapes</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Le client appelle</h3>
+        <p>L'agent vocal AfrIAgenesis décroche instantanément, en français (ou langue locale). Disponible 24h/24, 7j/7.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Compréhension de l'intention</h3>
+        <p>GPT-4o-mini identifie l'action en moins de 500ms : paiement, vérification de statut, ou question support.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Confirmation et exécution</h3>
+        <p>L'agent confirme les détails avec le client, puis appelle le backend pour initier le paiement via le bon provider.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Confirmation vocale</h3>
+        <p>Le client reçoit la confirmation par voix + SMS. La transaction est loguée. Le support humain n'intervient pas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COUNTRIES ─────────────────────────────────────────────── -->
+<section>
+  <span class="section-badge">Couverture géographique</span>
+  <h2>MVP : 6 marchés, dès aujourd'hui</h2>
+  <p class="section-sub" style="margin-bottom: 1.5rem">Extension prévue : Cameroun, Côte d'Ivoire, RDC, Tanzanie, Éthiopie.</p>
+  <div class="country-grid">
+    <div class="country-chip">🇧🇯 Bénin <small style="color:var(--muted)">MTN · Moov</small></div>
+    <div class="country-chip">🇸🇳 Sénégal <small style="color:var(--muted)">Orange · Wave</small></div>
+    <div class="country-chip">🇨🇮 Côte d'Ivoire <small style="color:var(--muted)">Orange · MTN</small></div>
+    <div class="country-chip">🇳🇬 Nigeria <small style="color:var(--muted)">OPay · Flutterwave</small></div>
+    <div class="country-chip">🇬🇭 Ghana <small style="color:var(--muted)">MTN · AirtelTigo</small></div>
+    <div class="country-chip">🇰🇪 Kenya <small style="color:var(--muted)">M-Pesa · Airtel</small></div>
+    <div class="country-chip">🌍 PAPSS <small style="color:var(--muted)">Zone CEDEAO</small></div>
+  </div>
+</section>
+
+<!-- ─── PRICING ───────────────────────────────────────────────── -->
+<section id="pricing" style="text-align: center; max-width: 1100px;">
+  <span class="section-badge">Tarifs</span>
+  <h2>Simple, transparent, scalable</h2>
+  <p class="section-sub" style="margin: 0 auto 3rem;">Commence gratuitement. Passe au plan supérieur quand tu croîs.</p>
+
+  <div class="pricing">
+
+    <div class="pricing-card">
+      <div class="pricing-name">Starter</div>
+      <div class="pricing-price">€99<span>/mois</span></div>
+      <div class="pricing-desc">Idéal pour tester et valider le produit</div>
+      <ul class="pricing-features">
+        <li>1 voice agent Vapi</li>
+        <li>100 appels/mois</li>
+        <li>3 méthodes de paiement</li>
+        <li>Support par email</li>
+        <li>Backend hébergé</li>
+        <li>Sandbox + logs</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="openModal('starter')">Démarrer — 7 jours gratuits</button>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="pricing-badge">⭐ POPULAIRE</div>
+      <div class="pricing-name">Pro</div>
+      <div class="pricing-price">€299<span>/mois</span></div>
+      <div class="pricing-desc">Pour les équipes en croissance</div>
+      <ul class="pricing-features">
+        <li>3 voice agents Vapi</li>
+        <li>1 000 appels/mois</li>
+        <li>Toutes les méthodes de paiement</li>
+        <li>Support prioritaire</li>
+        <li>Analytics & dashboard</li>
+        <li>Intégration Orange Money réelle</li>
+        <li>Base de données persistante (Turso)</li>
+      </ul>
+      <button class="pricing-btn primary" onclick="openModal('pro')">Démarrer Pro →</button>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-name">Scale</div>
+      <div class="pricing-price">€999<span>/mois</span></div>
+      <div class="pricing-desc">Pour les entreprises et fintechs</div>
+      <ul class="pricing-features">
+        <li>Agents illimités</li>
+        <li>Appels illimités</li>
+        <li>SLA 99.9% garanti</li>
+        <li>Intégrations custom</li>
+        <li>Support dédié (Slack)</li>
+        <li>Formation équipe</li>
+        <li>Accès API complet</li>
+        <li>White-label disponible</li>
+      </ul>
+      <button class="pricing-btn outline" onclick="openModal('scale')">Contacter l'équipe</button>
+    </div>
+
+  </div>
+
+  <p style="margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem;">
+    💳 Paiement sécurisé par Stripe · Annulation à tout moment · Pas de contrat longue durée
+  </p>
+</section>
+
+<!-- ─── CTA ───────────────────────────────────────────────────── -->
+<div class="cta-section">
+  <h2>Prêt à déployer ton agent vocal ?</h2>
+  <p>Setup en 30 minutes. Premier appel vocal dans l'heure.</p>
+  <a href="#pricing" class="btn-primary" style="font-size: 1.1rem; padding: 1.1rem 2.5rem;">
+    Démarrer maintenant — 7 jours gratuits →
+  </a>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <p style="margin-bottom: 0.5rem;">
+    <a href="mailto:contact@afriagenesis.com">contact@afriagenesis.com</a>
+    &nbsp;·&nbsp;
+    <a href="#">Documentation API</a>
+    &nbsp;·&nbsp;
+    <a href="#">Statut</a>
+  </p>
+  <p>© 2026 AfrIAgenesis · Paiements souverains africains · Propulsé par Claude + Vapi</p>
+</footer>
+
+<!-- ─── MODAL ─────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-icon" style="font-size:2.5rem;margin-bottom:1rem">🚀</div>
+    <h3 id="modal-title">Démarrer AfrIAgenesis</h3>
+    <p id="modal-desc">Commence ton essai gratuit de 7 jours. Aucune carte requise.</p>
+    <input class="modal-input" type="text" placeholder="Prénom" id="modal-name" />
+    <input class="modal-input" type="email" placeholder="Email professionnel" id="modal-email" />
+    <input class="modal-input" type="text" placeholder="Entreprise / Projet" id="modal-company" />
+    <button class="pricing-btn primary" id="modal-cta" style="margin-top:0.5rem" onclick="submitModal()">
+      Démarrer maintenant →
+    </button>
+    <p style="color:var(--muted);font-size:0.75rem;margin-top:1rem">
+      🔒 Tes données ne seront jamais partagées. Politique de confidentialité.
+    </p>
+  </div>
+</div>
+
+<script>
+  // ── STRIPE PAYMENT LINKS ──────────────────────────────────
+  // Replace with actual Stripe payment links from scripts/setup.js output
+  const STRIPE_LINKS = {
+    starter: 'https://buy.stripe.com/REPLACE_STARTER',
+    pro:     'https://buy.stripe.com/REPLACE_PRO',
+    scale:   'mailto:contact@afriagenesis.com?subject=AfrIAgenesis Scale Plan',
+  };
+
+  const PLAN_CONFIG = {
+    starter: {
+      icon: '🌱', title: 'Démarrer avec Starter',
+      desc: '1 voice agent · 100 appels/mois · 7 jours gratuits',
+      cta: 'Démarrer Starter — €99/mois',
+    },
+    pro: {
+      icon: '⭐', title: 'Passer au plan Pro',
+      desc: '3 voice agents · 1000 appels/mois · Analytics',
+      cta: 'Démarrer Pro — €299/mois',
+    },
+    scale: {
+      icon: '🏢', title: 'Plan Scale Entreprise',
+      desc: 'Agents illimités · SLA · Support dédié',
+      cta: 'Contacter l\'équipe →',
+    },
+  };
+
+  let currentPlan = 'starter';
+
+  function openModal(plan) {
+    currentPlan = plan;
+    const config = PLAN_CONFIG[plan];
+    document.getElementById('modal-icon').textContent = config.icon;
+    document.getElementById('modal-title').textContent = config.title;
+    document.getElementById('modal-desc').textContent = config.desc;
+    document.getElementById('modal-cta').textContent = config.cta;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function submitModal() {
+    const name    = document.getElementById('modal-name').value.trim();
+    const email   = document.getElementById('modal-email').value.trim();
+    const company = document.getElementById('modal-company').value.trim();
+
+    if (!name || !email) {
+      alert('Merci de renseigner ton prénom et ton email.');
+      return;
+    }
+
+    // Track conversion (replace with actual analytics)
+    console.log('Lead:', { plan: currentPlan, name, email, company });
+
+    // Redirect to Stripe
+    const stripeUrl = STRIPE_LINKS[currentPlan];
+    if (stripeUrl.startsWith('mailto')) {
+      window.location.href = stripeUrl;
+    } else {
+      // Append email to Stripe link for pre-fill
+      window.location.href = `${stripeUrl}?prefilled_email=${encodeURIComponent(email)}`;
+    }
+  }
+
+  // Close modal on overlay click
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+</body>
+</html>

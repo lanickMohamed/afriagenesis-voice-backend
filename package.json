@@ -1,0 +1,25 @@
+{
+  "name": "afriagenesis-voice-backend",
+  "version": "1.0.0",
+  "description": "AfrIAgenesis Voice AI — Backend for Vapi Voice Agent (African Payments)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node test/run-tests.js",
+    "setup": "node scripts/setup.js",
+    "setup:vapi": "node scripts/setup-vapi.js",
+    "deploy": "vercel deploy --prod"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "optionalDependencies": {
+    "@libsql/client": "^0.14.0"
+  },
+  "author": "AfrIAgenesis",
+  "license": "MIT",
+  "keywords": ["vapi", "voice-agent", "african-payments", "mobile-money", "papss"]
+}
